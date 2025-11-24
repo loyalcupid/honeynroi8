@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>오늘의 커피 큐레이터 | 감성 카페 Edition</title>
+    <!-- Tailwind CSS 로드 -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Inter 폰트 로드 -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        /* 커스텀 스타일 및 감성 팔레트 설정 */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f7f3ed; /* 소프트한 크림/베이지 배경 */
+            color: #3f3f46; /* Warm Gray 700 - 부드러운 텍스트 색상 */
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* 감성 카드 스타일 (Soft Shadow) */
+        .soft-card {
+            background-color: #ffffff;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08), 0 4px 10px rgba(0, 0, 0, 0.05); /* 부드러운 그림자 */
+            border: 1px solid #e5e5e5;
+        }
+
+        /* 버튼 스타일 */
+        .btn-soft-brown {
+            background-color: #8b5cf6; /* Violet 500 (포인트 색상) */
+            color: #ffffff;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(139, 92, 246, 0.3);
+        }
+        .btn-soft-brown:hover {
+            background-color: #7c3aed; /* Violet 600 */
+            box-shadow: 0 8px 20px rgba(139, 92, 246, 0.4);
+            transform: translateY(-1px);
+        }
+
+        /* 결과 강조 텍스트 */
+        .highlight-text {
+            color: #4c1d95; /* Deep Violet (감성적인 강조색) */
+            text-shadow: 0 1px 3px rgba(76, 29, 149, 0.1);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="p-6 md:p-10 w-full max-w-lg mx-auto soft-card rounded-2xl">
+        <header class="text-center mb-10">
+            <h1 class="text-4xl md:text-5xl font-extrabold tracking-tight highlight-text mb-2">
+                Cozy Coffee Curating
+            </h1>
+            <p class="text-lg text-gray-500 font-medium">나의 하루와 가장 잘 맞는 따뜻한 한 잔을 찾아보세요.</p>
+        </header>
+
+        <!-- 입력 섹션 -->
+        <div id="input-section" class="space-y-6 mb-8">
+            <!-- 감정 상태 -->
+            <div class="p-4 rounded-xl bg-gray-50 border border-gray-200">
+                <label for="emotion" class="block text-base font-semibold mb-2 text-gray-700">
+                    ✨ 1. 나의 현재 감성 무드는?
+                </label>
+                <select id="emotion" class="w-full p-3 rounded-lg bg-white border border-gray-300 text-gray-700 focus:ring-2 focus:ring-violet-400 transition duration-150 shadow-sm">
+                    <option value="happy">😄 신나고 행복함 (활기찬 에너지)</option>
+                    <option value="calm">😌 평온하고 안정적임 (차분함)</option>
+                    <option value="focused">🧠 집중해야 함 (열정적 몰입)</option>
+                    <option value="tired">🥱 피곤하고 지쳐있음 (위로 필요)</option>
+                    <option value="creative">🎨 창의적인 영감이 필요함 (새로움)</option>
+                </select>
+            </div>
+
+            <!-- 날씨 -->
+            <div class="p-4 rounded-xl bg-gray-50 border border-gray-200">
+                <label for="weather" class="block text-base font-semibold mb-2 text-gray-700">
+                    ☁️ 2. 오늘의 바깥 날씨는?
+                </label>
+                <select id="weather" class="w-full p-3 rounded-lg bg-white border border-gray-300 text-gray-700 focus:ring-2 focus:ring-violet-400 transition duration-150 shadow-sm">
+                    <option value="sunny">☀️ 맑고 화창함 (더움)</option>
+                    <option value="cloudy">☁️ 흐리고 쌀쌀함</option>
+                    <option value="rainy">🌧️ 비 또는 눈이 옴</option>
+                    <option value="mild">🍃 온화하고 쾌적함</option>
+                </select>
+            </div>
+
+            <!-- 할 일/태스크 로드 -->
+            <div class="p-4 rounded-xl bg-gray-50 border border-gray-200">
+                <label for="task" class="block text-base font-semibold mb-2 text-gray-700">
+                    💻 3. 오늘 처리할 일의 유형은?
+                </label>
+                <select id="task" class="w-full p-3 rounded-lg bg-white border border-gray-300 text-gray-700 focus:ring-2 focus:ring-violet-400 transition duration-150 shadow-sm">
+                    <option value="heavy">🔥 마감 임박/고강도 업무 (Heavy)</option>
+                    <option value="light">💡 가벼운 계획/브레인스토밍 (Light)</option>
+                    <option value="relax">🧘 휴식/여가 시간 (Relax)</option>
+                    <option value="study">📚 학습/차분한 연구 (Study)</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- 추천 버튼 -->
+        <button id="recommend-btn"
+            class="btn-soft-brown w-full py-4 text-xl font-bold rounded-xl uppercase tracking-wider shadow-lg"
+            onclick="getRecommendation()">
+            나를 위한 원두 추천 받기
+        </button>
+
+        <!-- 결과 섹션 -->
+        <div id="result-section" class="mt-10 p-6 rounded-2xl bg-violet-50/50 border border-violet-200 hidden">
+            <h2 class="text-2xl font-bold mb-4 text-center highlight-text">
+                📜 오늘의 큐레이션
+            </h2>
+            
+            <!-- 로딩 인디케이터 -->
+            <div id="loading-indicator" class="text-center hidden p-4">
+                <div class="animate-spin inline-block w-8 h-8 border-4 border-t-4 border-violet-500 border-r-transparent rounded-full"></div>
+                <p class="mt-2 text-violet-600 font-medium">따뜻한 감성으로 원두를 고르는 중...</p>
+            </div>
+
+            <!-- 최종 결과 -->
+            <div id="final-result" class="text-center space-y-3 hidden">
+                <p class="text-base text-gray-600">당신의 무드에 완벽한 원두는</p>
+                <p id="coffee-name" class="text-3xl md:text-4xl font-black highlight-text"></p>
+                <p id="coffee-profile" class="text-lg text-gray-500 italic mt-2"></p>
+                <p id="coffee-match" class="text-xs text-gray-400 mt-4"></p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 전역 변수 설정
+        let coffees = {
+            // 키: 커피 프로필 (예: 'bright-light-creative')
+            // 값: {이름, 맛 설명}
+            'bright-light-creative': [
+                { name: "🇪🇹 에티오피아 예가체프 아리차 (Ethiopia Yirgacheffe Aricha)", profile: "자스민, 베르가못 향, 밝고 경쾌한 산미. 영감을 깨우는 화사함." },
+                { name: "🇰🇪 케냐 AA Top (Kenya AA Top)", profile: "자몽, 블랙커런트의 선명한 산미와 풍부한 단맛. 깨끗한 집중력 부스팅." }
+            ],
+            'heavy-focus-tired': [
+                { name: "🇮🇩 인도네시아 수마트라 만델링 (Indonesia Sumatra Mandheling)", profile: "묵직한 바디감, 다크 초콜릿, 흙 내음. 지친 하루를 감싸는 포근한 안정감." },
+                { name: "🇧🇷 브라질 세하도 NY2 (Brazil Cerrado NY2)", profile: "견과류, 카라멜의 고소함과 부드러움. 부담 없이 힘을 주는 밸런스." }
+            ],
+            'sweet-calm-relax': [
+                { name: "🇨🇴 콜롬비아 수프리모 후일라 (Colombia Supremo Huila)", profile: "잘 익은 과일의 단맛과 깔끔한 후미. 편안한 휴식에 어울리는 완벽한 밸런스." },
+                { name: "🇬🇹 과테말라 안티구아 (Guatemala Antigua)", profile: "스모키함과 초콜릿의 달콤함, 부드러운 산미. 깊이 있는 힐링 타임." }
+            ],
+            'bold-stressed-deadline': [
+                { name: "🇨🇷 코스타리카 따라주 SHB (Costa Rica Tarrazu SHB)", profile: "강렬한 바디감과 깔끔함. 스트레스를 뚫고 나갈 강력한 한 방." },
+                { name: "🇮🇳 인도 몬순 말라바 (India Monsooned Malabar)", profile: "독특한 스파이시함과 낮은 산미, 매우 묵직함. 데드라인을 넘어서는 든든한 힘." }
+            ],
+            // 조합을 위한 추가 믹스 프로필
+            'calm-mild-study': [
+                { name: "🇵🇦 파나마 게이샤 워시드 (Panama Geisha Washed)", profile: "섬세한 꽃향기와 감귤류의 단맛. 차분한 연구에 어울리는 고급스러운 향미." }
+            ],
+            'happy-sunny-light': [
+                { name: "🇪🇹 에티오피아 시다모 구지 내추럴 (Ethiopia Sidamo Guji Natural)", profile: "베리류의 폭발적인 향미와 달콤함. 햇살처럼 기분 좋은 상큼함." }
+            ],
+            'tired-rainy-heavy': [
+                 { name: "🇻🇳 베트남 로부스타 (Vietnam Robusta Dark Roast)", profile: "최고의 카페인 함량과 쌉싸름함. 피로를 이겨낼 초강력 부스트." }
+            ]
+        };
+
+        /**
+         * 입력값에 따라 커피 프로필 키를 생성합니다.
+         * @returns {string} 생성된 프로필 키 (예: 'bright-light-creative')
+         */
+        function generateCoffeeProfileKey() {
+            const emotion = document.getElementById('emotion').value;
+            const weather = document.getElementById('weather').value;
+            const task = document.getElementById('task').value;
+
+            let profileType = '';
+            let intensity = '';
+            let mood = '';
+
+            // 1. 프로필 유형 (Flavor Profile) 결정
+            if (emotion === 'happy' || emotion === 'creative' || weather === 'sunny' || task === 'light') {
+                profileType = 'bright'; // 밝고 산뜻한 산미/향미
+            } else if (emotion === 'tired' || weather === 'rainy' || task === 'heavy') {
+                profileType = 'heavy'; // 묵직하고 고소/쌉싸름한 맛
+            } else if (emotion === 'calm' || weather === 'mild' || task === 'relax') {
+                profileType = 'sweet'; // 균형 잡힌 단맛/고소함
+            } else {
+                profileType = 'bold'; // 강렬하고 펀치력 있는 맛
+            }
+
+            // 2. 강도/테마 (Intensity/Theme) 결정
+            if (task === 'heavy' || task === 'study') {
+                intensity = 'focus';
+            } else if (task === 'light' || emotion === 'creative') {
+                intensity = 'creative';
+            } else if (emotion === 'tired' || weather === 'rainy') {
+                intensity = 'tired';
+            } else {
+                intensity = 'light';
+            }
+
+            // 3. 최종 무드 (Final Mood) 결정
+            if (emotion === 'happy' && weather === 'sunny') {
+                mood = 'happy-sunny-light';
+            } else if (emotion === 'calm' && task === 'study') {
+                mood = 'calm-mild-study';
+            } else if (emotion === 'tired' && task === 'heavy') {
+                mood = 'tired-rainy-heavy';
+            } else if (task === 'heavy' || emotion === 'focused') {
+                mood = 'bold-stressed-deadline';
+            }
+
+            // 조합된 키를 반환, 특별한 조합이 있으면 그것을 우선함
+            return mood || `${profileType}-${intensity}-${emotion}`;
+        }
+
+        /**
+         * 추천 로직을 실행하고 결과를 UI에 표시합니다.
+         */
+        function getRecommendation() {
+            const recommendBtn = document.getElementById('recommend-btn');
+            const resultSection = document.getElementById('result-section');
+            const loadingIndicator = document.getElementById('loading-indicator');
+            const finalResult = document.getElementById('final-result');
+            
+            // 버튼 비활성화 및 로딩 시작
+            recommendBtn.disabled = true;
+            recommendBtn.textContent = '큐레이팅 중...';
+            resultSection.classList.remove('hidden');
+            finalResult.classList.add('hidden');
+            loadingIndicator.classList.remove('hidden');
+
+            const profileKey = generateCoffeeProfileKey();
+            let selectedCoffee = null;
+
+            // 1. 정확히 매칭되는 키를 찾습니다. (가장 구체적인 추천)
+            if (coffees[profileKey]) {
+                const candidates = coffees[profileKey];
+                // 무작위로 하나 선택
+                selectedCoffee = candidates[Math.floor(Math.random() * candidates.length)];
+            } else {
+                // 2. 구체적인 매칭이 없으면, 주요 프로필 유형만으로 검색합니다. (대체 추천)
+                const majorKey = profileKey.split('-')[0]; // 예: 'bright'
+                const allKeys = Object.keys(coffees);
+                
+                const fallbackKeys = allKeys.filter(key => key.startsWith(majorKey));
+
+                if (fallbackKeys.length > 0) {
+                    const randomFallbackKey = fallbackKeys[Math.floor(Math.random() * fallbackKeys.length)];
+                    const candidates = coffees[randomFallbackKey];
+                    selectedCoffee = candidates[Math.floor(Math.random() * candidates.length)];
+                } else {
+                    // 3. 최후의 보루: 기본 'Sweet' 프로필로 대체
+                    const candidates = coffees['sweet-calm-relax'];
+                    selectedCoffee = candidates[Math.floor(Math.random() * candidates.length)];
+                }
+            }
+
+            // 0.8초 후 결과 표시 (실제 API 호출하는 척)
+            setTimeout(() => {
+                loadingIndicator.classList.add('hidden');
+                finalResult.classList.remove('hidden');
+
+                document.getElementById('coffee-name').textContent = selectedCoffee.name;
+                document.getElementById('coffee-profile').textContent = selectedCoffee.profile;
+                document.getElementById('coffee-match').innerHTML = `
+                    <span class="text-xs">
+                        * 이 추천은 ${profileKey.replace(/-/g, ' | ')} 프로파일을 기반으로 큐레이팅되었습니다.
+                    </span>
+                `;
+
+                // 버튼 활성화
+                recommendBtn.disabled = false;
+                recommendBtn.textContent = '나를 위한 원두 추천 받기';
+
+            }, 800);
+        }
+    </script>
+</body>
+</html>
